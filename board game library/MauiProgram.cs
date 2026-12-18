@@ -34,6 +34,8 @@ namespace board_game_library
             builder.Services.AddTransient<PublishersView>();
             builder.Services.AddTransient<CustomersViewModel>();
             builder.Services.AddTransient<CustomerView>();
+            builder.Services.AddTransient<EmployeesViewModel>();
+            builder.Services.AddTransient<EmployeesView>();
             return builder.Build();
         }
     }
