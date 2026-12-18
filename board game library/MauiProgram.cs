@@ -1,6 +1,8 @@
 ﻿using Microsoft.Extensions.Logging;
 using board_game_library.Data;
 using Microsoft.EntityFrameworkCore;
+using board_game_library.ViewModels;
+using board_game_library.Views;
 
 namespace board_game_library
 {
@@ -26,6 +28,8 @@ namespace board_game_library
             builder.Services.AddDbContext<BoardGameLibraryDbContext>(options =>
                 options.UseSqlServer(connectionString));
 
+            builder.Services.AddTransient<CategoriesViewModel>();
+            builder.Services.AddTransient<CategoriesView>();
             return builder.Build();
         }
     }

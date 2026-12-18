@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:board_game_library.ViewModels"
+    xmlns:models="clr-namespace:board_game_library.Models"
+    x:Class="board_game_library.Views.CategoriesView"
+    x:DataType="vm:CategoriesViewModel"
+    Title="Kategorie">
+
+    <Grid Padding="24"
+          RowDefinitions="Auto,Auto,*"
+          RowSpacing="16">
+
+        <Label
+            Text="Kategorie gier"
+            FontSize="28"
+            FontAttributes="Bold" />
+
+        <Grid Grid.Row="1"
+              ColumnDefinitions="70,200,*"
+              ColumnSpacing="16">
+
+            <Label Text="ID" FontAttributes="Bold" />
+            <Label Grid.Column="1"
+                   Text="Nazwa"
+                   FontAttributes="Bold" />
+            <Label Grid.Column="2"
+                   Text="Opis"
+                   FontAttributes="Bold" />
+        </Grid>
+
+        <CollectionView
+            Grid.Row="2"
+            ItemsSource="{Binding Items}"
+            SelectionMode="None">
+
+            <CollectionView.EmptyView>
+                <Label Text="Brak kategorii do wyświetlenia." />
+            </CollectionView.EmptyView>
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:Category">
+                    <Grid
+                        Padding="0,10"
+                        ColumnDefinitions="70,200,*"
+                        ColumnSpacing="16">
+
+                        <Label Text="{Binding CategoryId}" />
+                        <Label Grid.Column="1"
+                               Text="{Binding Name}" />
+                        <Label Grid.Column="2"
+                               Text="{Binding Description}" />
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+    </Grid>
+</ContentPage>
