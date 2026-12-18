@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:board_game_library.ViewModels"
+    xmlns:models="clr-namespace:board_game_library.Models"
+    x:Class="board_game_library.Views.CustomerView"
+    x:DataType="vm:CustomersViewModel"
+    Title="Klienci">
+
+    <Grid Padding="24"
+          RowDefinitions="Auto,Auto,*"
+          RowSpacing="16">
+
+        <Label
+            Text="Klienci"
+            FontSize="28"
+            FontAttributes="Bold" />
+
+        <Grid Grid.Row="1"
+              ColumnDefinitions="60,140,160,260,*"
+              ColumnSpacing="16">
+
+            <Label Text="ID" FontAttributes="Bold" />
+            <Label Grid.Column="1"
+                   Text="Imię"
+                   FontAttributes="Bold" />
+            <Label Grid.Column="2"
+                   Text="Nazwisko"
+                   FontAttributes="Bold" />
+            <Label Grid.Column="3"
+                   Text="E-mail"
+                   FontAttributes="Bold" />
+            <Label Grid.Column="4"
+                   Text="Telefon"
+                   FontAttributes="Bold" />
+        </Grid>
+
+        <CollectionView
+            Grid.Row="2"
+            ItemsSource="{Binding Items}"
+            SelectionMode="None">
+
+            <CollectionView.EmptyView>
+                <Label Text="Brak klientów do wyświetlenia." />
+            </CollectionView.EmptyView>
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:Customer">
+                    <Grid
+                        Padding="0,10"
+                        ColumnDefinitions="60,140,160,260,*"
+                        ColumnSpacing="16">
+
+                        <Label Text="{Binding CustomerId}" />
+                        <Label Grid.Column="1"
+                               Text="{Binding FirstName}" />
+                        <Label Grid.Column="2"
+                               Text="{Binding LastName}" />
+                        <Label Grid.Column="3"
+                               Text="{Binding Email}" />
+                        <Label Grid.Column="4"
+                               Text="{Binding PhoneNumber}" />
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+    </Grid>
+</ContentPage>
